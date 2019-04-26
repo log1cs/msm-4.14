@@ -7,16 +7,12 @@ DTC_FLAGS += -p 1024
 # Motorola Device Trees
 
 #CONFIG_DOHA_DTB
-ifeq ($(CONFIG_DOHA_DTB),y)
-ifeq ($(CONFIG_BUILD_ARM64_DT_OVERLAY),y)
-dtbo-$(CONFIG_ARCH_TRINKET) += \
-	trinket-doha-evt1-overlay.dtbo
+dtbo-$(CONFIG_DOHA_DTB) += \
+	trinket-doha-evt1-overlay.dtbo \
+	trinket-doha-evt2-overlay.dtbo
 
 trinket-doha-evt1-overlay.dtbo-base :=  trinket-doha-base.dtb
-else
-dtb-$(CONFIG_ARCH_TRINKET) += trinket-doha-evt1.dtb
-endif
-endif #CONFIG_DOHA_DTB
+trinket-doha-evt2-overlay.dtbo-base :=  trinket-doha-base.dtb
 
 else
 # SPDX-License-Identifier: GPL-2.0
