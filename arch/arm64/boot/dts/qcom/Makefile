@@ -1,5 +1,9 @@
 # Only include Motorola DTBs
 ifeq ($(CONFIG_MMI_DEVICE_DTBS),y)
+ifneq ($(CONFIG_BUILD_ARM64_DT_OVERLAY),y)
+	$(error Moto DT w/o overlay is undefined!!!)
+endif
+
 # Add 1k of padding to the DTBs to allow for environment variables
 # to be runtime added by the bootloader (i.e. /chosen properties)
 DTC_FLAGS += -p 1024
@@ -13,21 +17,22 @@ dtbo-$(CONFIG_DOHA_DTB) += \
 	trinket-doha-dvt2-overlay.dtbo
 
 dtbo-$(CONFIG_SOFIA_DTB) += \
-	trinket-sofia-na-evb1-overlay.dtbo \
-	trinket-sofia-row-evb1-overlay.dtbo
+	trinket-sofia-evb1-overlay.dtbo \
+	trinket-sofia-evt-overlay.dtbo
 
 dtbo-$(CONFIG_SOFIAP_DTB) += \
-	trinket-sofiap-evb-overlay.dtbo
+	trinket-sofiap-evb-overlay.dtbo \
 
 dtbo-$(CONFIG_SOFIAR_DTB) += \
-	trinket-sofiar-evb1-overlay.dtbo
+	trinket-sofiar-evb1-overlay.dtbo \
 
 trinket-doha-evt1-overlay.dtbo-base :=  trinket-doha-base.dtb
 trinket-doha-evt2-overlay.dtbo-base :=  trinket-doha-base.dtb
 trinket-doha-dvt2-overlay.dtbo-base :=  trinket-doha-base.dtb
 
-trinket-sofia-na-evb1-overlay.dtbo-base :=  trinket-sofia-base.dtb
-trinket-sofia-row-evb1-overlay.dtbo-base :=  trinket-sofia-base.dtb
+
+trinket-sofia-evb1-overlay.dtbo-base :=  trinket-sofia-base.dtb
+trinket-sofia-evt-overlay.dtbo-base :=  trinket-sofia-base.dtb
 
 trinket-sofiap-evb-overlay.dtbo-base :=  trinket-sofiap-base.dtb
 
