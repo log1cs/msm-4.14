@@ -248,7 +248,7 @@ mbhc_dlkm-y := $(MBHC_OBJS)
 obj-$(CONFIG_SND_SOC_MSM_HDMI_CODEC_RX) += hdmi_dlkm.o
 hdmi_dlkm-y := $(HDMICODEC_OBJS)
 
-ifeq ($(CONFIG_SND_SOC_CIRRUS_PLAYBACK), y)
+ifneq ($(filter m y,$(CONFIG_CIRRUS_PLAYBACK)),)
 obj-y += cirrus_playback.o
 cirrus_playback-objs = msm-cirrus-playback.o
 endif
