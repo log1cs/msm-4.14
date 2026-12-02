@@ -18,14 +18,6 @@ config DOHA_DTB
 	  Only include Doha specific DTBs to limit the number that
 	  get built during kernel compilation.
 
-config ROMA_DTB
-	depends on ARCH_QCOM
-	default n
-	bool "Roma DTBs"
-	help
-	  Only include Roma specific DTBs to limit the number that
-	  get built during kernel compilation.
-
 config SOFIA_DTB
 	depends on ARCH_QCOM
 	default n

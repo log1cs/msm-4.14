@@ -16,11 +16,6 @@ dtbo-$(CONFIG_DOHA_DTB) += \
 	trinket-doha-evt2-overlay.dtbo \
 	trinket-doha-dvt2-overlay.dtbo
 
-dtbo-$(CONFIG_ROMA_DTB) += \
-	trinket-roma-evb-overlay.dtbo \
-	trinket-roma-evt1-overlay.dtbo \
-	trinket-roma-evt2-overlay.dtbo
-
 dtbo-$(CONFIG_RAV_DTB) += \
 	trinket-rav-evb1-overlay.dtbo \
 	trinket-rav-evb1-na-overlay.dtbo \
@@ -57,10 +52,6 @@ dtbo-$(CONFIG_SOFIAR_DTB) += \
 trinket-doha-evt1-overlay.dtbo-base :=  trinket-doha-base.dtb
 trinket-doha-evt2-overlay.dtbo-base :=  trinket-doha-base.dtb
 trinket-doha-dvt2-overlay.dtbo-base :=  trinket-doha-base.dtb
-
-trinket-roma-evb-overlay.dtbo-base :=  trinket-roma-base.dtb
-trinket-roma-evt1-overlay.dtbo-base :=  trinket-roma-base.dtb
-trinket-roma-evt2-overlay.dtbo-base :=  trinket-roma-base.dtb
 
 trinket-sofia-evb1-overlay.dtbo-base :=  trinket-sofia-base.dtb
 trinket-sofia-evt-overlay.dtbo-base :=  trinket-sofia-base.dtb
