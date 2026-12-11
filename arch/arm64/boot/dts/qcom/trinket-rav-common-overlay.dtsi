@@ -259,6 +259,10 @@
 	qcom,battery-data = <&mtp_batterydata>;
 };
 
+&pmi632_vib {
+	qcom,vib-ldo-volt-uv = <2000000>;
+};
+
 &pmi632_mmi {
 	qcom,mmi-temp-zones = <0 4200 776 0>,
 				<10 4200 1940 776>,
