@@ -84,7 +84,7 @@ static struct sensors_classdev __maybe_unused sensors_touch_cdev = {
 };
 #define REPORT_MAX_COUNT 10000
 /* Double tap detection resources */
-#define DT2W_TIME         500
+#define DT2W_TIME         750
 static s64 tap_time_pre = 0;
 #endif
 
@@ -1084,6 +1084,7 @@ static int himax_wake_event_parse(struct himax_ts_data *ts, int ts_status)
 		I(" %s SMART WAKEUP KEY event %d release\n", __func__, KEY_WAKEUP);
 		input_report_key(ts->input_dev, KEY_WAKEUP, 0);
 		input_sync(ts->input_dev);
+		tap_time_pre = 0;
 	} else {
 		tap_time_pre = now;
 	}
